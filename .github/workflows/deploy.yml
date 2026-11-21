@@ -37,7 +37,8 @@ jobs:
           REACT_APP_STORAGE_BUCKET: ${{ secrets.REACT_APP_STORAGE_BUCKET }}
           REACT_APP_MESSAGIN_ID: ${{ secrets.REACT_APP_MESSAGIN_ID }}
           REACT_APP_APP_ID: ${{ secrets.REACT_APP_APP_ID }}
-          REACT_APP_ADMIN_PW_HASH: ${{ secrets.REACT_APP_ADMIN_PW_HASH }}
+          REACT_APP_ADMIN_EMAIL: ${{ secrets.REACT_APP_ADMIN_EMAIL }}
+          REACT_APP_ADMIN_UID: ${{ secrets.REACT_APP_ADMIN_UID }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

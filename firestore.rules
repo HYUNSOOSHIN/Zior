@@ -1,0 +1,10 @@
+rules_version = '2';
+// 공개 읽기, 쓰기는 관리자 계정만. <ADMIN_UID>를 Authentication 콘솔의 관리자 uid로 바꿔 배포한다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == "CmbrFZ6jKwagNwcGS4coMAPlnp33";
+    }
+  }
+}

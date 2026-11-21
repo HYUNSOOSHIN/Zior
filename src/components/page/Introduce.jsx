@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react"
 import styled from "styled-components"
 import { dbService } from "../../fireBase"
-import { usePageTitle } from "utils/util"
+import { usePageTitle, safeUrl } from "utils/util"
 import Layout from "../common/Layout"
 import LazyImage from "../common/LazyImage"
 import instagram from "./../../images/instagram.png"
@@ -62,16 +62,16 @@ const Introduce = () => {
         <Title>SNS</Title>
         <ContentBox>
           <div className={"sns"}>
-            <a target={"_blank"} rel={"noreferrer"} href={profileInfo.instaUrl}>
+            <a target={"_blank"} rel={"noreferrer"} href={safeUrl(profileInfo.instaUrl)}>
               <img src={instagram} alt={"instagram logo"} />
             </a>
-            <a target={"_blank"} rel={"noreferrer"} href={profileInfo.tiktokUrl}>
+            <a target={"_blank"} rel={"noreferrer"} href={safeUrl(profileInfo.tiktokUrl)}>
               <img src={tiktok} alt={"soundcloud logo"} />
             </a>
-            <a target={"_blank"} rel={"noreferrer"} href={profileInfo.youtubeUrl}>
+            <a target={"_blank"} rel={"noreferrer"} href={safeUrl(profileInfo.youtubeUrl)}>
               <img src={youtube} alt={"youtube logo"} />
             </a>
-            <a target={"_blank"} rel={"noreferrer"} href={profileInfo.soundcloudUrl}>
+            <a target={"_blank"} rel={"noreferrer"} href={safeUrl(profileInfo.soundcloudUrl)}>
               <img src={soundcloud} alt={"soundcloud logo"} />
             </a>
           </div>

@@ -1,10 +1,11 @@
 import React, { useState } from "react"
 import styled from "styled-components"
-import { usePageTitle, sha256, ADMIN_FLAG } from "utils/util"
+import { usePageTitle } from "utils/util"
 import { authService } from "../../../fireBase"
 import Toggle from "../../common/Toggle"
 
 // /admin 접근 시 비밀번호 입력 화면. 이메일은 환경변수로 고정하고 비밀번호만 입력받는다.
+// 실제 쓰기 권한은 Firebase 규칙이 관리자 uid로 판단한다(firestore.rules, storage.rules).
 const AdminLogin = () => {
   const [pw, setPw] = useState("")
   usePageTitle("Admin")
@@ -17,10 +18,7 @@ const AdminLogin = () => {
     setLoading(true)
     setError("")
     try {
-      if ((await sha256(pw)) !== process.env.REACT_APP_ADMIN_PW_HASH) throw new Error("invalid")
-      localStorage.setItem(ADMIN_FLAG, "1")
-      await authService.signInAnonymously() // 쓰기 규칙(로그인 필요) 통과용
-      window.location.reload()
+      await authService.signInWithEmailAndPassword(process.env.REACT_APP_ADMIN_EMAIL, pw)
     } catch (err) {
       setError("비밀번호가 올바르지 않습니다.")
       setLoading(false)

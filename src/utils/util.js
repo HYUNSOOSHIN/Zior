@@ -31,17 +31,11 @@ export const trim = (text) => {
   return text.replace(/ /gi, "")
 }
 
-// shortcut: 관리자 비밀번호를 클라이언트에서 해시 비교함, 서버 검증이 필요해지면 Firebase Auth 계정 방식으로 되돌릴 것
-export const ADMIN_FLAG = "adminUnlocked"
-export const isAdmin = (user) => !!user && localStorage.getItem(ADMIN_FLAG) === "1"
+// 관리자 화면 표시용. 실제 권한은 Firebase 규칙이 관리자 uid로 판단한다
+export const isAdmin = (user) => !!user?.uid && user.uid === process.env.REACT_APP_ADMIN_UID
 
-// 입력한 비밀번호의 SHA-256 hex
-export const sha256 = async (text) => {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
-  return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-}
+// DB에서 온 링크는 https만 허용 (javascript: 등 차단)
+export const safeUrl = (url) => (typeof url === "string" && /^https:\/\//i.test(url) ? url : undefined)
 
 // 페이지별 document.title 설정 (클라이언트 렌더링 앱이라 라우트마다 직접 지정)
 export const usePageTitle = (title) => {

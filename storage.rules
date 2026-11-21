@@ -1,0 +1,11 @@
+rules_version = '2';
+// 공개 읽기, 업로드는 관리자 계정만(이미지, 20MB 이하). <ADMIN_UID>를 관리자 uid로 바꿔 배포한다.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == "CmbrFZ6jKwagNwcGS4coMAPlnp33"
+        && (request.resource == null || (request.resource.contentType.matches('image/.*') && request.resource.size < 20 * 1024 * 1024));
+    }
+  }
+}

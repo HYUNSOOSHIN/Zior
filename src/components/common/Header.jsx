@@ -5,7 +5,7 @@ import { useSelector } from "react-redux"
 import { authService } from "../../fireBase"
 import MenuIcon from "@material-ui/icons/Menu"
 import Toggle from "./Toggle"
-import { isAdmin, ADMIN_FLAG } from "utils/util"
+import { isAdmin } from "utils/util"
 
 const Header = (props) => {
   const history = useHistory()
@@ -25,7 +25,6 @@ const Header = (props) => {
   }, [])
 
   const onClickLogout = useCallback(() => {
-    localStorage.removeItem(ADMIN_FLAG)
     authService.signOut()
     history.replace("/")
   }, [])
